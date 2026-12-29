@@ -5,31 +5,31 @@ const puzzles = {
   1: {
     1: {
       cipher: "GUR YVTUG VF ORUVAQ",
-      hint: "ROT13: замени каждую букву на букву ровно через 13 позиций в алфавите. Это первая часть сообщения."
+      hint: "Сокрыто за тринадцатью ртами."
     },
     2: {
       cipher: "GUR QBBE",
-      hint: "Тот же шифр ROT13. Это вторая часть сообщения; введи последнее слово."
+      hint: "Те же тринадцать ртов. Сложи оба фрагмента; в поле можно ввести всё послание целиком."
     }
   },
   2: {
     1: {
       cipher: "TkVYVA==",
-      hint: "Base64. Расшифруй строку, чтобы получить первое слово инструкции."
+      hint: "Шестьдесят четыре знака сплелись в одну запись. Верни им прежний вид, чтобы прочесть первое слово."
     },
     2: {
       cipher: "GIVV",
-      hint: "Атбаш: замени каждую букву её зеркальной парой в алфавите (A ↔ Z, B ↔ Y и так далее). Это имя следующей страницы. Замени cabin.html в адресной строке на полученное слово и добавь .html."
+      hint: "Алфавит смотрит в зеркало: начало встречает конец. Это имя следующей сцены. Замени cabin.html в адресе на полученное слово и добавь .html."
     }
   },
   3: {
     1: {
       cipher: "LKEV",
-      hint: "Виженер. Чтобы расшифровать, вычти буквы ключа из букв шифра (A = 0, по кругу алфавита). Ключ находится во втором фрагменте."
+      hint: "Ключ спрятан в другом фрагменте. Пусть его буквы зададут шаги назад."
     },
     2: {
       cipher: "GIVV",
-      hint: "Атбаш: замени буквы их зеркальными парами (A ↔ Z). Это ключ к первому фрагменту."
+      hint: "Алфавит складывается пополам: первая буква встречает последнюю, вторая — предпоследнюю."
     }
   }
 };
@@ -95,15 +95,15 @@ panel?.querySelector(".close-clue").addEventListener("click", () => {
 const form = document.querySelector(".answer-form");
 form?.addEventListener("submit", (event) => {
   event.preventDefault();
-  const answer = form.elements.answer.value.trim().toLocaleUpperCase("en-US");
+  const answer = form.elements.answer.value.trim().toLocaleUpperCase("en-US").replace(/[^A-Z]/g, "");
 
   if (discoveries[stage - 1].length < 2) {
     status.textContent = "На картинке остались неоткрытые фрагменты.";
     return;
   }
 
-  const expected = stage === 1 ? "DOOR" : "STAR";
-  if (answer !== expected) {
+  const expected = stage === 1 ? ["DOOR", "THELIGHTISBEHINDTHEDOOR"] : ["STAR"];
+  if (!expected.includes(answer)) {
     status.textContent = "Не подходит.";
     form.elements.answer.focus();
     return;
