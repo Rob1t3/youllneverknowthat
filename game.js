@@ -1,15 +1,28 @@
-const progressKey = "snow-signal-v2-progress";
-const cluesKey = "snow-signal-v2-clues";
+const progressKey = "snow-signal-v3-progress";
+const cluesKey = "snow-signal-v3-clues";
 const pages = ["index.html", "cabin.html", "tree.html"];
+const FINAL_REDIRECT_URL = ""; // <<< ВСТАВЬТЕ СЮДА ССЫЛКУ ПОСЛЕ ПОСЛЕДНЕГО ЭТАПА
 const puzzles = {
   1: {
     1: {
-      cipher: "GUR YVTUG VF ORUVAQ",
+      cipher: "GUR",
       hint: "Сокрыто за тринадцатью ртами."
     },
     2: {
+      cipher: "YVTUG",
+      hint: "Свет тоже прячется за тринадцатью ртами."
+    },
+    3: {
+      cipher: "VF",
+      hint: "Два знака. Между светом и тем, что за ним."
+    },
+    4: {
+      cipher: "ORUVAQ",
+      hint: "Ещё одно слово из-за тринадцати ртов."
+    },
+    5: {
       cipher: "GUR QBBE",
-      hint: "Те же тринадцать ртов. Сложи оба фрагмента; в поле можно ввести всё послание целиком."
+      hint: "Последний осколок фразы. Собери всё и введи целиком либо её последний предмет."
     }
   },
   2: {
@@ -18,18 +31,42 @@ const puzzles = {
       hint: "Шестьдесят четыре знака сплелись в одну запись. Верни им прежний вид, чтобы прочесть первое слово."
     },
     2: {
+      cipher: "SDJH",
+      hint: "Три шага вперёд по алфавиту спрятали второе слово."
+    },
+    3: {
+      cipher: "01001001 01010011",
+      hint: "Восемь лампочек на букву. Переведи двоичную запись в текст."
+    },
+    4: {
       cipher: "GIVV",
-      hint: "Алфавит смотрит в зеркало: начало встречает конец. Это имя следующей сцены. Замени cabin.html в адресе на полученное слово и добавь .html."
+      hint: "Алфавит смотрит в зеркало: начало встречает конец. Это имя следующей сцены."
+    },
+    5: {
+      cipher: ".UGZY",
+      hint: "Поверни буквы на половину алфавита; точка останется на месте."
     }
   },
   3: {
     1: {
+      cipher: "S0VZ",
+      hint: "Шестьдесят четыре знака. Из них сложилось короткое слово."
+    },
+    2: {
+      cipher: "LV",
+      hint: "Два шага назад — и появится связка между словами."
+    },
+    3: {
+      cipher: "GIVV",
+      hint: "Алфавит складывается пополам: первая буква встречает последнюю, вторая — предпоследнюю."
+    },
+    4: {
       cipher: "LKEV",
       hint: "Ключ спрятан в другом фрагменте. Пусть его буквы зададут шаги назад."
     },
-    2: {
-      cipher: "GIVV",
-      hint: "Алфавит складывается пополам: первая буква встречает последнюю, вторая — предпоследнюю."
+    5: {
+      cipher: "01000101 01001110 01010100 01000101 01010010",
+      hint: "Пять букв, записанных восемью лампочками каждая."
     }
   }
 };
@@ -45,7 +82,7 @@ try {
   progress = Number.isFinite(progress) ? Math.max(0, Math.min(3, Math.floor(progress))) : 0;
   const saved = JSON.parse(localStorage.getItem(cluesKey) || "[[],[],[]]");
   if (Array.isArray(saved) && saved.length === 3 && saved.every(Array.isArray)) {
-    discoveries = saved.map((stageClues) => stageClues.filter((clue) => clue === 1 || clue === 2));
+    discoveries = saved.map((stageClues) => stageClues.filter((clue) => Number.isInteger(clue) && clue >= 1 && clue <= 5));
   }
 } catch {
   status.textContent = "Не удалось прочитать сохранённый прогресс.";
@@ -68,7 +105,7 @@ function saveProgress() {
 
 function showClue(clueNumber) {
   const puzzle = puzzles[stage][clueNumber];
-  panel.querySelector(".clue-number").textContent = `ФРАГМЕНТ ${clueNumber} / 2`;
+  panel.querySelector(".clue-number").textContent = `ФРАГМЕНТ ${clueNumber} / 5`;
   panel.querySelector(".clue-cipher").textContent = puzzle.cipher;
   panel.querySelector(".clue-hint").textContent = puzzle.hint;
   panel.hidden = false;
@@ -80,7 +117,7 @@ for (const hotspot of document.querySelectorAll(".hotspot")) {
     showClue(clueNumber);
     if (!discoveries[stage - 1].includes(clueNumber)) {
       discoveries[stage - 1].push(clueNumber);
-      if (stage === 2 && discoveries[1].length === 2) {
+      if (stage === 2 && discoveries[1].length === 5) {
         progress = Math.max(progress, 2);
       }
       saveProgress();
@@ -97,12 +134,16 @@ form?.addEventListener("submit", (event) => {
   event.preventDefault();
   const answer = form.elements.answer.value.trim().toLocaleUpperCase("en-US").replace(/[^A-Z]/g, "");
 
-  if (discoveries[stage - 1].length < 2) {
+  if (discoveries[stage - 1].length < 5) {
     status.textContent = "На картинке остались неоткрытые фрагменты.";
     return;
   }
 
-  const expected = stage === 1 ? ["DOOR", "THELIGHTISBEHINDTHEDOOR"] : ["STAR"];
+  const expected = {
+    1: ["DOOR", "THELIGHTISBEHINDTHEDOOR"],
+    2: ["TREE", "TREEHTML", "NEXTPAGEISTREEHTML"],
+    3: ["STAR"]
+  }[stage];
   if (!expected.includes(answer)) {
     status.textContent = "Не подходит.";
     form.elements.answer.focus();
@@ -113,10 +154,13 @@ form?.addEventListener("submit", (event) => {
   if (!saveProgress()) return;
 
   if (stage === 3) {
+    if (!FINAL_REDIRECT_URL.trim()) {
+      status.textContent = "Код принят. Добавьте ссылку в game.js, чтобы завершить переход.";
+      return;
+    }
+
     status.textContent = "Письмо прочитано.";
-    form.elements.answer.value = "";
-    form.elements.answer.placeholder = "письмо прочитано";
-    form.elements.answer.disabled = true;
+    window.location.assign(FINAL_REDIRECT_URL);
     return;
   }
 

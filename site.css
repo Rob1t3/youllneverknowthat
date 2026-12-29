@@ -72,19 +72,25 @@ body {
   outline-offset: 2px;
 }
 
-.answer-form { width: min(340px, 84vw); }
+.answer-form {
+  width: min(112px, 30vw);
+  opacity: .48;
+  transition: opacity .15s ease;
+}
+
+.answer-form:focus-within { opacity: 1; }
 
 .answer-form input {
   display: block;
   width: 100%;
-  padding: 11px 8px;
+  padding: 6px 4px;
   border: 0;
   border-bottom: 1px solid #595959;
   border-radius: 0;
   outline: 0;
   background: transparent;
   color: #eee;
-  font: 16px Georgia, "Times New Roman", serif;
+  font: 12px Georgia, "Times New Roman", serif;
   text-align: center;
   -webkit-appearance: none;
 }
@@ -147,4 +153,5 @@ body {
   .page { gap: 18px; padding: 16px 10px; }
   .artwork { width: 100%; }
   .clue-panel { padding: 18px 42px 16px 16px; }
+  .answer-form { width: 108px; }
 }
