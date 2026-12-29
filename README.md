@@ -8,4 +8,4 @@
 
 ## GitHub Pages
 
-Workflow `.github/workflows/pages.yml` при push в `main` пытается включить GitHub Pages и публикует сайт через Actions. Если автоматическое включение запрещено правами репозитория, выберите **GitHub Actions** в **Settings → Pages → Build and deployment**.
+Workflow `.github/workflows/pages.yml` публикует сайт через GitHub Actions при каждом push в `main`. Источник Pages должен быть установлен в **GitHub Actions** в **Settings → Pages → Build and deployment**.
