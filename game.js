@@ -22,7 +22,7 @@ const puzzles = {
     },
     5: {
       cipher: "GUR QBBE",
-      hint: "Последний осколок фразы. Собери всё и введи целиком либо её последний предмет."
+      hint: "Последний осколок фразы. Собери все части по порядку и введи целиком."
     }
   },
   2: {
@@ -44,7 +44,7 @@ const puzzles = {
     },
     5: {
       cipher: ".UGZY",
-      hint: "Поверни буквы на половину алфавита; точка останется на месте."
+      hint: "Поверни буквы на половину алфавита; точка останется на месте. Приставь этот фрагмент к имени страницы и введи всю фразу."
     }
   },
   3: {
@@ -140,11 +140,11 @@ form?.addEventListener("submit", (event) => {
   }
 
   const expected = {
-    1: ["DOOR", "THELIGHTISBEHINDTHEDOOR"],
-    2: ["TREE", "TREEHTML", "NEXTPAGEISTREEHTML"],
-    3: ["STAR"]
+    1: "THELIGHTISBEHINDTHEDOOR",
+    2: "NEXTPAGEISTREEHTML",
+    3: "STAR"
   }[stage];
-  if (!expected.includes(answer)) {
+  if (answer !== expected) {
     status.textContent = "Не подходит.";
     form.elements.answer.focus();
     return;
