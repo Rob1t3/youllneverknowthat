@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2b">
+  <title>Сноудин: письмо в снегу</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="index.html">СНЕГ / СИГНАЛ</a>
+      <span class="counter">АРХИВ 01 — 03</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">ЗИМНИЙ АРХИВ · ДЕЛО № 001</p>
+      <h1>Письмо,<br><em>которого не было.</em></h1>
+      <p class="lede">В Сноудине нашли три изображения и ни одной записки. Каждая сцена хранит несколько слоёв сообщения: на экране, в исходном коде и в метаданных самого файла.</p>
+    </section>
+
+    <article class="card">
+      <div class="scene">
+        <img src="a01384fad6110779a14b40ec8daacf79.jpg" alt="Заснеженная вывеска Welcome to Snowdin перед магазином">
+        <span class="scene-tag">СЦЕНА 01 / ПРИВЕТСТВИЕ</span>
+      </div>
+      <div class="card-copy">
+        <p class="eyebrow">ПЕРВЫЙ СЛОЙ</p>
+        <h2>Вывеска говорит не всё</h2>
+        <p>Послание на табличке уже перед тобой. Ищи комментарий в HTML-исходнике, затем открой EXIF изображения и прочитай <code>UserComment</code>. У каждой подсказки свой слой кодировки.</p>
+        <div class="cipher" aria-label="Шифротекст">GUR YVTUG VF ORUVAQ GUR QBBE</div>
+        <p class="microcopy">Подсказка: начни с комментария в исходнике. Последнее слово станет ответом.</p>
+        <form class="answer-form" data-answer="DOOR" data-next="cabin.html">
+          <label for="answer-1">Ключ к следующей сцене</label>
+          <div class="answer-row">
+            <input id="answer-1" name="answer" autocomplete="off" spellcheck="false" placeholder="ТВОЙ ОТВЕТ" required>
+            <button type="submit">ПРОВЕРИТЬ <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </article>
+
+    <nav class="trail" aria-label="Маршрут">
+      <span class="trail-step active"><b>01</b> Вывеска</span>
+      <a class="trail-step" href="cabin.html"><b>02</b> Домик</a>
+      <a class="trail-step" href="tree.html"><b>03</b> Ёлка</a>
+    </nav>
+
+    <footer><span>НЕ ДОВЕРЯЙ ТОЛЬКО ТОМУ, ЧТО ВИДНО.</span><span>SNOWDIN / 2026</span></footer>
+  </main>
+  <!-- UmVhZCBFWElGIFVzZXJDb21tZW50OyBkZWNvZGUgaXQgd2l0aCBCYXNlNjQsIHRoZW4gZm9sbG93IHRoZSBpbnN0cnVjdGlvbi4= -->
+</body>
+</html>
