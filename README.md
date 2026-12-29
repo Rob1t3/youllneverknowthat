@@ -8,4 +8,4 @@
 
 ## GitHub Pages
 
-Workflow `.github/workflows/pages.yml` публикует содержимое репозитория в GitHub Pages при каждом push в `main`. В настройках репозитория в **Settings → Pages → Build and deployment** в качестве источника должен быть выбран **GitHub Actions**.
+Workflow `.github/workflows/pages.yml` при push в `main` пытается включить GitHub Pages и публикует сайт через Actions. Если автоматическое включение запрещено правами репозитория, выберите **GitHub Actions** в **Settings → Pages → Build and deployment**.
