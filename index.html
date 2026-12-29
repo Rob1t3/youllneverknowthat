@@ -3,53 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17202b">
-  <title>Сноудин — письмо в снегу</title>
+  <meta name="theme-color" content="#000000">
+  <title>Сноудин</title>
   <link rel="stylesheet" href="site.css">
   <script src="game.js" defer></script>
 </head>
 <body data-stage="1">
-  <main class="shell">
-    <header class="masthead">
-      <a class="wordmark" href="index.html">СНЕГ / СИГНАЛ</a>
-      <span>ЭТАП 1 ИЗ 3</span>
-    </header>
-
-    <section class="intro">
-      <p class="eyebrow">ЗИМНИЙ АРХИВ</p>
-      <h1>Письмо из Сноудина</h1>
-      <p>Три сцены, три шифра. Все нужные подсказки есть на странице — можно играть с телефона.</p>
+  <main class="page">
+    <div class="artwork">
+      <img src="a01384fad6110779a14b40ec8daacf79.jpg" alt="Заснеженная вывеска Сноудина">
+      <button class="hotspot" style="--x: 43%; --y: 45%" data-clue="1" aria-label="Скрытая подсказка на вывеске"></button>
+      <button class="hotspot" style="--x: 90%; --y: 26%" data-clue="2" aria-label="Скрытая подсказка у магазина"></button>
+    </div>
+    <form class="answer-form" autocomplete="off">
+      <label class="visually-hidden" for="answer">Ответ</label>
+      <input id="answer" name="answer" placeholder="ответ ↵" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+      <button class="visually-hidden" type="submit">Проверить ответ</button>
+    </form>
+    <section class="clue-panel" aria-live="polite" hidden>
+      <button class="close-clue" type="button" aria-label="Закрыть подсказку">×</button>
+      <p class="clue-number"></p>
+      <p class="clue-cipher"></p>
+      <p class="clue-hint"></p>
     </section>
-
-    <article class="card">
-      <img class="scene" src="a01384fad6110779a14b40ec8daacf79.jpg" alt="Заснеженная вывеска Welcome to Snowdin перед магазином">
-      <div class="card-copy">
-        <p class="eyebrow">СЦЕНА 01 · ВЫВЕСКА</p>
-        <h2>Свет за дверью</h2>
-        <p>На вывеске сказано больше, чем кажется. Расшифруй строку и введи название предмета, за которым скрывается свет.</p>
-        <p class="cipher">GUR YVTUG VF ORUVAQ GUR QBBE</p>
-        <details class="hint">
-          <summary>Подсказка по шифру</summary>
-          <p>ROT13: замени каждую букву на ту, что находится на 13 позиций дальше в английском алфавите. Например, A становится N, а N — A. Пробелы не меняются.</p>
-        </details>
-        <form class="answer-form" data-answer="DOOR">
-          <label for="answer-1">Ответ (на английском)</label>
-          <div class="answer-row">
-            <input id="answer-1" name="answer" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-            <button type="submit">ОТКРЫТЬ ЭТАП 2</button>
-          </div>
-          <p class="feedback" aria-live="polite"></p>
-        </form>
-      </div>
-    </article>
-
-    <nav class="trail" aria-label="Этапы">
-      <span class="trail-step active"><b>1</b> Вывеска</span>
-      <a class="trail-step locked" data-stage-link="2" href="cabin.html" aria-disabled="true"><b>2</b> Домик · закрыт</a>
-      <a class="trail-step locked" data-stage-link="3" href="tree.html" aria-disabled="true"><b>3</b> Ёлка · закрыта</a>
-    </nav>
-    <p class="storage-warning" hidden>Браузер не разрешил сохранить прогресс. Разреши хранение данных для сайта и обнови страницу.</p>
-    <footer>Все подсказки — на странице. Удачи!</footer>
+    <p class="status" role="status" aria-live="polite"></p>
   </main>
 </body>
 </html>
