@@ -3,54 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111a2b">
-  <title>Сноудин: тёплое окно</title>
+  <meta name="theme-color" content="#17202b">
+  <title>Сноудин — тёплое окно</title>
   <link rel="stylesheet" href="site.css">
   <script src="game.js" defer></script>
 </head>
-<body>
+<body data-stage="2">
   <main class="shell">
     <header class="masthead">
       <a class="wordmark" href="index.html">СНЕГ / СИГНАЛ</a>
-      <span class="counter">АРХИВ 02 — 03</span>
+      <span>ЭТАП 2 ИЗ 3</span>
     </header>
 
-    <section class="intro compact">
-      <p class="eyebrow">ЗИМНИЙ АРХИВ · ДЕЛО № 002</p>
-      <h1>Там, где<br><em>не гаснет свет.</em></h1>
-      <p class="lede">Первый ключ привёл к домику на окраине. Стекло покрыто инеем, но одно окно всё ещё светится.</p>
+    <section class="intro">
+      <p class="eyebrow">ЗИМНИЙ АРХИВ</p>
+      <h1>Тёплое окно</h1>
+      <p>Первый ключ привёл к домику на окраине. Теперь нужно найти предмет, который пропускает свет.</p>
     </section>
 
     <article class="card">
-      <div class="scene">
-        <img src="739e4e5cbd757f7914f3c1928a7aff51.jpg" alt="Деревянный домик в снегу с освещённым окном и дверью">
-        <span class="scene-tag">СЦЕНА 02 / ТЁПЛЫЙ СЛЕД</span>
-      </div>
+      <img class="scene" src="739e4e5cbd757f7914f3c1928a7aff51.jpg" alt="Деревянный домик в снегу с освещённым окном и дверью">
       <div class="card-copy">
-        <p class="eyebrow">ВТОРОЙ СЛОЙ</p>
-        <h2>Свет оставляет след</h2>
-        <p>В исходном комментарии зашифрован порядок действий. В EXIF этого файла спрятана подсказка к нему. Не меняй порядок: один шаг откроет следующий.</p>
-        <div class="cipher" aria-label="Шифротекст">RFJNV0xE</div>
-        <p class="microcopy">Результат — предмет в сцене, а не место. Ответ вводи латиницей.</p>
-        <form class="answer-form" data-answer="WINDOW" data-next="tree.html">
-          <label for="answer-2">Ключ к следующей сцене</label>
+        <p class="eyebrow">СЦЕНА 02 · ДОМИК</p>
+        <h2>Два слоя</h2>
+        <p>Сначала сними внешнюю оболочку, затем расшифруй оставшуюся строку. Ищи предмет на картинке.</p>
+        <p class="cipher">RFJNV0xE</p>
+        <details class="hint">
+          <summary>Подсказка по шифру</summary>
+          <p>Первый слой — Base64. После него получится <code>DRMWLD</code>. Во втором слое замени буквы по зеркалу алфавита: A ↔ Z, B ↔ Y, C ↔ X и так далее.</p>
+        </details>
+        <form class="answer-form" data-answer="WINDOW">
+          <label for="answer-2">Ответ (на английском)</label>
           <div class="answer-row">
-            <input id="answer-2" name="answer" autocomplete="off" spellcheck="false" placeholder="ТВОЙ ОТВЕТ" required>
-            <button type="submit">ПРОВЕРИТЬ <span aria-hidden="true">↗</span></button>
+            <input id="answer-2" name="answer" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+            <button type="submit">ОТКРЫТЬ ЭТАП 3</button>
           </div>
           <p class="feedback" aria-live="polite"></p>
         </form>
       </div>
     </article>
 
-    <nav class="trail" aria-label="Маршрут">
-      <a class="trail-step" href="index.html"><b>01</b> Вывеска</a>
-      <span class="trail-step active"><b>02</b> Домик</span>
-      <a class="trail-step" href="tree.html"><b>03</b> Ёлка</a>
+    <nav class="trail" aria-label="Этапы">
+      <a class="trail-step" data-stage-link="1" href="index.html"><b>1</b> Вывеска</a>
+      <span class="trail-step active"><b>2</b> Домик</span>
+      <a class="trail-step locked" data-stage-link="3" href="tree.html" aria-disabled="true"><b>3</b> Ёлка · закрыта</a>
     </nav>
-
-    <footer><span>НЕ ДОВЕРЯЙ ТОЛЬКО ТОМУ, ЧТО ВИДНО.</span><span>SNOWDIN / 2026</span></footer>
+    <p class="storage-warning" hidden>Браузер не разрешил сохранить прогресс. Разреши хранение данных для сайта и обнови страницу.</p>
+    <footer>Все подсказки — на странице. Удачи!</footer>
   </main>
-  <!-- UmVhZCB0aGUgRVhJRiBVc2VyQ29tbWVudDsgZGVjb2RlIGl0IHdpdGggQmFzZTY0IHRvIGdldCB0aGUgb3JkZXIgb2Ygb3BlcmF0aW9ucy4= -->
 </body>
 </html>
