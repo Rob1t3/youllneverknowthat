@@ -1,7 +1,7 @@
 const progressKey = "snow-signal-v3-progress";
 const cluesKey = "snow-signal-v3-clues";
 const pages = ["index.html", "cabin.html", "tree.html"];
-const FINAL_REDIRECT_URL = ""; // <<< ВСТАВЬТЕ СЮДА ССЫЛКУ ПОСЛЕ ПОСЛЕДНЕГО ЭТАПА
+const FINAL_REDIRECT_URL = "https://drive.google.com/drive/folders/14kFkS6mNQUpWtnFlXexjukLfTnz1xS5P"; // <<< ВСТАВЬТЕ СЮДА ССЫЛКУ ПОСЛЕ ПОСЛЕДНЕГО ЭТАПА
 const puzzles = {
   1: {
     1: {
