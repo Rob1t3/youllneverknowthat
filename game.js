@@ -1,5 +1,5 @@
-const progressKey = "snow-signal-progress";
-const cluesKey = "snow-signal-clues";
+const progressKey = "snow-signal-v2-progress";
+const cluesKey = "snow-signal-v2-clues";
 const pages = ["index.html", "cabin.html", "tree.html"];
 const puzzles = {
   1: {
