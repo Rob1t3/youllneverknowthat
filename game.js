@@ -105,7 +105,7 @@ function saveProgress() {
 
 function showClue(clueNumber) {
   const puzzle = puzzles[stage][clueNumber];
-  panel.querySelector(".clue-number").textContent = `ФРАГМЕНТ ${clueNumber} / 5`;
+  panel.querySelector(".clue-number").textContent = "ФРАГМЕНТ";
   panel.querySelector(".clue-cipher").textContent = puzzle.cipher;
   panel.querySelector(".clue-hint").textContent = puzzle.hint;
   panel.hidden = false;
